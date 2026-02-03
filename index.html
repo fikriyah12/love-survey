@@ -4,179 +4,201 @@
 <meta charset="UTF-8">
 <title>Survey Santai Romantik</title>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
 <style>
-body {
-  margin:0; padding:0; font-family:'Poppins', sans-serif;
-  background: linear-gradient(135deg,#ffe6f0,#e0f7fa);
-  display:flex; justify-content:center; align-items:center; min-height:100vh;
-  overflow-x:hidden;
+body{
+  margin:0; padding:0;
+  font-family:'Poppins',sans-serif;
+  background:linear-gradient(135deg,#ffe6f0,#e0f7fa);
+  display:flex; justify-content:center; align-items:center;
+  min-height:100vh; overflow-x:hidden;
 }
-.container {
-  background:white; border-radius:20px; padding:30px; max-width:600px; width:90%;
-  box-shadow:0 15px 40px rgba(0,0,0,0.15); position:relative; z-index:2;
+.container{
+  background:#fff;
+  border-radius:20px;
+  padding:30px;
+  max-width:600px;
+  width:90%;
+  box-shadow:0 15px 40px rgba(0,0,0,.15);
+  position:relative; z-index:2;
 }
 h2{text-align:center;color:#333;margin-bottom:25px;}
 label{display:block;font-weight:600;margin-bottom:8px;color:#555;}
-input, textarea, select{
-  width:100%; padding:10px; border-radius:12px; border:1px solid #ccc; margin-bottom:20px; font-size:15px;
+input,textarea,select{
+  width:100%; padding:10px;
+  border-radius:12px;
+  border:1px solid #ccc;
+  margin-bottom:20px;
+  font-size:15px;
 }
 textarea{resize:vertical;height:80px;}
 button{
-  width:100%; padding:15px; border:none; border-radius:12px; background:#ff9a9e; color:white; font-size:16px; cursor:pointer; transition:.3s;
+  width:100%; padding:15px;
+  border:none; border-radius:12px;
+  background:#ff9a9e; color:white;
+  font-size:16px; cursor:pointer;
+  transition:.3s;
 }
 button:hover{background:#f77062;}
+.step{display:none;}
 .success{
   display:none;
-  background:#d1f2eb; color:#155724; padding:30px; text-align:center; border-radius:20px; font-size:18px;
+  background:#d1f2eb;
+  color:#155724;
+  padding:30px;
+  text-align:center;
+  border-radius:20px;
+  font-size:18px;
 }
-.step{display:none;}
 
-/* Floating emoji hearts */
-.emoji-heart {
-  position: absolute;
-  font-size: 20px;
-  animation: floatUp 4s linear forwards;
+/* floating hearts */
+.emoji-heart{
+  position:absolute;
+  font-size:20px;
+  animation:floatUp 4s linear forwards;
   pointer-events:none;
-  user-select:none;
 }
-@keyframes floatUp {
-  0% { transform: translateY(0); opacity:1;}
-  100% { transform: translateY(-600px); opacity:0;}
+@keyframes floatUp{
+  0%{transform:translateY(0);opacity:1}
+  100%{transform:translateY(-600px);opacity:0}
 }
 </style>
 </head>
+
 <body>
 
 <div class="container">
-  <div id="success" class="success">
-    <h2>Terima kasih kerana memberi masa anda untuk menjawab! 💌</h2>
+
+<div id="success" class="success">
+  <h2>Terima kasih kerana memberi masa anda untuk menjawab 💌</h2>
+</div>
+
+<h2>Bercinta @ Berkahwin?</h2>
+
+<form id="surveyForm">
+
+<div class="step" style="display:block;">
+  <label>1. Hi, sila masukkan nama anda.</label>
+  <input type="text" name="Nama" required>
+  <button type="button" onclick="nextStep(0)">Seterusnya ➡️</button>
+</div>
+
+<div class="step">
+  <label>2. Adakah pernah bercinta atau kahwin?</label>
+  <select name="Status" id="q2Select" required>
+    <option value="" disabled selected>Pilih jawapan...</option>
+    <option value="Bercinta">Bercinta</option>
+    <option value="Kahwin">Kahwin</option>
+  </select>
+  <div id="conditional2" style="display:none;">
+    <label id="condLabel"></label>
+    <input type="date" name="Maklumat Tambahan">
   </div>
+  <button type="button" onclick="nextStep(1)">Seterusnya ➡️</button>
+</div>
 
-  <h2>Bercinta @ Berkahwin? </h2>
-  <form id="surveyForm">
+<div class="step"><label>3. Apa makna perkahwinan bagi anda?</label><textarea name="Makna Perkahwinan" required></textarea><button type="button" onclick="nextStep(2)">Seterusnya ➡️</button></div>
 
-  <!-- Step 1 -->
-  <div class="step" style="display:block;">
-    <label>1. Hi, sila masukkan nama anda.</label>
-    <input type="text" name="q1" required placeholder="Nama anda...">
-    <button type="button" onclick="nextStep(0)">Seterusnya ➡️</button>
-  </div>
+<div class="step"><label>4. Apa yang diharapkan daripada perkahwinan?</label><textarea name="Harapan Perkahwinan" required></textarea><button type="button" onclick="nextStep(3)">Seterusnya ➡️</button></div>
 
-  <!-- Step 2 -->
-  <div class="step">
-    <label>2. Adakah pernah bercinta atau kahwin?</label>
-    <select name="q2" id="q2Select" required>
-      <option value="" disabled selected>Pilih jawapan...</option>
-      <option value="Bercinta">Bercinta</option>
-      <option value="Kahwin">Kahwin</option>
-    </select>
-    <div id="conditional2" style="display:none;">
-      <label id="condLabel"></label>
-      <input type="date" id="condInput">
-    </div>
-    <button type="button" onclick="nextStep(1)">Seterusnya ➡️</button>
-  </div>
+<div class="step"><label>5. Perancangan tentang anak?</label><input type="text" name="Perancangan Anak"><button type="button" onclick="nextStep(4)">Seterusnya ➡️</button></div>
 
-  <!-- Step 3-15 -->
-  <div class="step"><label>3. Apa makna perkahwinan bagi anda?</label><textarea name="q3" required></textarea><button type="button" onclick="nextStep(2)">Seterusnya ➡️</button></div>
-  <div class="step"><label>4. Apa yang diharapkan dari perkahwinan?</label><textarea name="q4" required></textarea><button type="button" onclick="nextStep(3)">Seterusnya ➡️</button></div>
-  <div class="step"><label>5. Mempunyai anak, berapa lelaki & perempuan?</label><input type="text" name="q5" placeholder="Contoh: 1 lelaki, 2 perempuan"><button type="button" onclick="nextStep(4)">Seterusnya ➡️</button></div>
-  <div class="step"><label>6. Apa perancangan perkahwinan anda?</label><textarea name="q6" required></textarea><button type="button" onclick="nextStep(5)">Seterusnya ➡️</button></div>
-  <div class="step"><label>7. Tinggal di rumah mertua atau sendiri?</label><select name="q7" required><option value="" disabled selected>Pilih jawapan...</option><option value="Rumah mertua">Rumah mertua</option><option value="Rumah sendiri">Rumah sendiri</option></select><button type="button" onclick="nextStep(6)">Seterusnya ➡️</button></div>
-  <div class="step"><label>8. Apa tindakan yang menunjukkan kasih sayang kepada pasangan?</label><textarea name="q8" required></textarea><button type="button" onclick="nextStep(7)">Seterusnya ➡️</button></div>
-  <div class="step"><label>9. Apa yang membuatkan anda sayang pada pasangan?</label><textarea name="q9" required></textarea><button type="button" onclick="nextStep(8)">Seterusnya ➡️</button></div>
-  <div class="step"><label>10. Bagaimana anda mengawal emosi marah ketika berhadapan dengan pasangan?</label><textarea name="q10" required></textarea><button type="button" onclick="nextStep(9)">Seterusnya ➡️</button></div>
-  <div class="step"><label>11. Perkara apa yang membuatkan anda bahagia?</label><textarea name="q11" required></textarea><button type="button" onclick="nextStep(10)">Seterusnya ➡️</button></div>
-  <div class="step"><label>12. Apabila anda keseorangan, apa yang banyak difikirkan?</label><textarea name="q12" required></textarea><button type="button" onclick="nextStep(11)">Seterusnya ➡️</button></div>
-  <div class="step"><label>13. Macam mana anda pengurus kewangan keluarga dan hutang?</label><textarea name="q13" required></textarea><button type="button" onclick="nextStep(12)">Seterusnya ➡️</button></div>
-  <div class="step"><label>14. Apa yang membuatkan anda takut hilang paling banyak?</label><textarea name="q14" required></textarea><button type="button" onclick="nextStep(13)">Seterusnya ➡️</button></div>
-  <div class="step"><label>15. Kalau boleh beri satu nasihat, apa yang ingin disampaikan?</label><textarea name="q15" required></textarea><button type="submit">Seterusnya 💖</button></div>
+<div class="step"><label>6. Apa perancangan perkahwinan anda?</label><textarea name="Perancangan Kahwin" required></textarea><button type="button" onclick="nextStep(5)">Seterusnya ➡️</button></div>
+
+<div class="step">
+<label>7. Tinggal di rumah mertua atau sendiri?</label>
+<select name="Tempat Tinggal" required>
+<option value="" disabled selected>Pilih...</option>
+<option>Rumah sendiri</option>
+<option>Rumah mertua</option>
+<option>Bincang bersama</option>
+</select>
+<button type="button" onclick="nextStep(6)">Seterusnya ➡️</button>
+</div>
+
+<div class="step"><label>8. Apa tindakan yang menunjukkan kasih sayang kepada pasangan?</label><textarea name="Kasih Sayang" required></textarea><button type="button" onclick="nextStep(7)">Seterusnya ➡️</button></div>
+
+<div class="step"><label>9. Apa yang membuatkan anda sayang pada pasangan?</label><textarea name="Sebab Sayang" required></textarea><button type="button" onclick="nextStep(8)">Seterusnya ➡️</button></div>
+
+<div class="step"><label>10. Bagaimana anda mengawal emosi marah dengan pasangan?</label><textarea name="Kawal Emosi" required></textarea><button type="button" onclick="nextStep(9)">Seterusnya ➡️</button></div>
+
+<div class="step"><label>11. Apabila berlaku pergaduhan, apa tindakan anda?</label><textarea name="Tindakan Bergaduh" required></textarea><button type="button" onclick="nextStep(10)">Seterusnya ➡️</button></div>
+
+<div class="step"><label>12. Bagaimana anda mengurus kewangan & hutang keluarga?</label><textarea name="Kewangan" required></textarea><button type="button" onclick="nextStep(11)">Seterusnya ➡️</button></div>
+
+<div class="step"><label>13. Jika pasangan memerlukan duit, apa pendekatan anda?</label><textarea name="Bantuan Kewangan" required></textarea><button type="button" onclick="nextStep(12)">Seterusnya ➡️</button></div>
+
+<div class="step"><label>14. Apakah tanggungjawab paling berat dalam perkahwinan?</label><textarea name="Tanggungjawab" required></textarea><button type="button" onclick="nextStep(13)">Seterusnya ➡️</button></div>
+
+<div class="step"><label>15. Peranan diri anda sebagai pasangan dalam keluarga?</label><textarea name="Peranan Diri" required></textarea><button type="button" onclick="nextStep(14)">Seterusnya ➡️</button></div>
+
+<div class="step"><label>16. Apa yang membuatkan anda paling takut kehilangan?</label><textarea name="Takut Kehilangan" required></textarea><button type="button" onclick="nextStep(15)">Seterusnya ➡️</button></div>
+
+<div class="step"><label>17. Apabila keseorangan, apa yang sering difikirkan?</label><textarea name="Fikiran Sendiri" required></textarea><button type="button" onclick="nextStep(16)">Seterusnya ➡️</button></div>
+
+<div class="step"><label>18. Perkara kecil apa yang penting dalam hubungan?</label><textarea name="Perkara Kecil" required></textarea><button type="button" onclick="nextStep(17)">Seterusnya ➡️</button></div>
+
+<div class="step"><label>19. Apa yang membuatkan anda benar-benar bahagia?</label><textarea name="Bahagia" required></textarea><button type="button" onclick="nextStep(18)">Seterusnya ➡️</button></div>
+
+<div class="step"><label>20. Apa yang sanggup anda korbankan demi perkahwinan?</label><textarea name="Pengorbanan" required></textarea><button type="button" onclick="nextStep(19)">Seterusnya ➡️</button></div>
+
+<div class="step"><label>21. Jika satu nasihat untuk pasangan hidup, apakah ia?</label><textarea name="Nasihat" required></textarea><button type="submit">Hantar 💖</button></div>
 
 </form>
 </div>
 
 <script>
-let currentStep = 0;
-const steps = document.querySelectorAll('.step');
+let steps=document.querySelectorAll(".step");
 
-function nextStep(idx){
-    const input = steps[idx].querySelector('textarea, input, select');
-    if(!input.value.trim() && input.required){
-        alert("Sila isi jawapan dulu 😊");
-        return;
-    }
-    steps[idx].style.display='none';
-    steps[idx+1].style.display='block';
-    window.scrollTo({top:0, behavior:'smooth'});
+function nextStep(i){
+  const field=steps[i].querySelector("input,textarea,select");
+  if(field && field.required && !field.value.trim()){
+    alert("Sila isi jawapan dulu 😊");
+    return;
+  }
+  steps[i].style.display="none";
+  steps[i+1].style.display="block";
+  window.scrollTo({top:0,behavior:"smooth"});
 }
 
-// Conditional logic for Step 2
-const q2Select = document.getElementById('q2Select');
-const condDiv = document.getElementById('conditional2');
-const condLabel = document.getElementById('condLabel');
-const condInput = document.getElementById('condInput');
-
-q2Select.addEventListener('change', function(){
-    if(this.value === "Kahwin"){
-        condDiv.style.display="block";
-        condLabel.innerText="Sila pilih tarikh perkahwinan:";
-        condInput.type="date";
-        condInput.required = true;
-    } else if(this.value === "Bercinta"){
-        condDiv.style.display="block";
-        condLabel.innerText="Bila rancangan untuk berkahwin?";
-        condInput.type="date";
-        condInput.required = true;
-    } else {
-        condDiv.style.display="none";
-        condInput.required = false;
-    }
+document.getElementById("q2Select").addEventListener("change",function(){
+  const cond=document.getElementById("conditional2");
+  const label=document.getElementById("condLabel");
+  if(this.value==="Kahwin"){
+    cond.style.display="block";
+    label.innerText="Sila pilih tarikh perkahwinan";
+  }else{
+    cond.style.display="block";
+    label.innerText="Bila rancangan untuk berkahwin?";
+  }
 });
 
-// Submit form to Telegram
-const form = document.getElementById('surveyForm');
-form.addEventListener('submit', function(e){
-    e.preventDefault();
-
-    const formData = new FormData(form);
-    const botToken = "7748129963:AAFuqpuKkHZixDY-yZ234fDlXfSW2VPV0Tg";
-    const chatID = "813063396";
-
-    let msg = "📩 *Bercinta @ Berkahwin*\n\n";
-    formData.forEach((value, key)=>{
-        msg += `*${key}:*\n${value}\n\n`;
-    });
-
-    fetch(`https://api.telegram.org/bot${botToken}/sendMessage`,{
-        method:"POST",
-        headers:{'Content-Type':'application/x-www-form-urlencoded'},
-        body:new URLSearchParams({chat_id:chatID, text:msg, parse_mode:"Markdown"})
-    }).then(res=>{
-        // Hilangkan borang & paparkan card terima kasih
-        form.style.display = 'none';
-        document.getElementById('success').style.display="block";
-        window.scrollTo({top:0, behavior:'smooth'});
-    }).catch(err=>alert("Gagal hantar jawapan!"));
+document.getElementById("surveyForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  const botToken="TOKEN_BOT_AWAK";
+  const chatID="813063396";
+  const data=new FormData(this);
+  let msg="📩 JAWAPAN SURVEY\n\n";
+  data.forEach((v,k)=>{msg+=`${k}:\n${v}\n\n`;});
+  fetch(`https://api.telegram.org/bot${botToken}/sendMessage`,{
+    method:"POST",
+    headers:{"Content-Type":"application/x-www-form-urlencoded"},
+    body:new URLSearchParams({chat_id:chatID,text:msg})
+  }).then(()=>{
+    this.style.display="none";
+    document.getElementById("success").style.display="block";
+  });
 });
 
-// Floating emoji hearts
-function createHeartEmoji(){
-  const heart = document.createElement('div');
-  heart.className = 'emoji-heart';
-  heart.innerText = '❤️';
-  heart.style.left = Math.random() * window.innerWidth + 'px';
-  let size = 15 + Math.random()*25;
-  heart.style.fontSize = size + 'px';
-  heart.style.opacity = Math.random()*0.6 + 0.4;
-  document.body.appendChild(heart);
-  setTimeout(()=>{
-    heart.style.transform = 'translateY(-600px)';
-    heart.style.opacity = 0;
-  },50);
-  setTimeout(()=>heart.remove(),4000);
-}
-setInterval(createHeartEmoji, 300);
-
+/* floating hearts */
+setInterval(()=>{
+  const h=document.createElement("div");
+  h.className="emoji-heart";
+  h.innerText="❤️";
+  h.style.left=Math.random()*window.innerWidth+"px";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),4000);
+},300);
 </script>
 
 </body>
